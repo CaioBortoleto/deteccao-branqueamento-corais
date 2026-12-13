@@ -1,0 +1,25 @@
+# Imagens da base (não redistribuídas)
+dataset/*
+!dataset/README.md
+
+# Modelos treinados (arquivos grandes)
+models/
+*.h5
+*.keras
+
+# Imagens soltas de teste
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
