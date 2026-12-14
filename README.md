@@ -99,8 +99,8 @@ pip install -r requirements.txt
 
 ### Aplicação web
 
-1. Baixe o modelo treinado `coral_cnn_v2.keras` na página de [Releases](https://github.com/CaioBortoleto/deteccao-branqueamento-corais/releases/latest). Ele tem 134 MB e passa do limite de arquivos do GitHub, por isso não fica no repositório.
-2. Coloque o arquivo em uma pasta `models/` na raiz do projeto:
+1. Baixe o modelo treinado `coral_cnn_v2.zip` na página de [Releases](https://github.com/CaioBortoleto/deteccao-branqueamento-corais/releases/latest). Ele tem 134 MB e passa do limite de arquivos do GitHub, por isso não fica no repositório.
+2. Extraia o arquivo `coral_cnn_v2.keras` do .zip para uma pasta `models/` na raiz do projeto:
    ```
    models/coral_cnn_v2.keras
    ```
