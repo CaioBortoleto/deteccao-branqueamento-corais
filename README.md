@@ -7,6 +7,8 @@ Trabalho de Conclusão de Curso em **Ciência da Computação** pela **Faculdade
 
 📄 Artigo completo: [`docs/TCC_Bortoleto_Upton_2026.pdf`](docs/TCC_Bortoleto_Upton_2026.pdf)
 
+![Aplicação web classificando uma imagem de coral branqueado com 94,9% de confiança](docs/imagens/app-tela-completa.jpg)
+
 ---
 
 ## Sobre o projeto
@@ -29,6 +31,26 @@ O trabalho também trata de uma questão central em ciência de dados: **quanto 
 - No teste independente, a CNN própria identificou **todas as imagens de corais branqueados** (recall de 100% nessa classe).
 - Com 18 imagens no teste, o intervalo de confiança é amplo (72,7% a 99,9%). Por isso, a média da validação cruzada é a estimativa mais estável do desempenho.
 
+## A aplicação em funcionamento
+
+A interface em Streamlit recebe uma fotografia, faz a classificação preliminar e mostra a confiança do modelo e as probabilidades de cada classe. As imagens abaixo são do **conjunto de teste independente**, que o modelo não viu durante o treinamento.
+
+| Coral saudável | Coral branqueado |
+|---|---|
+| ![Classificação de um coral saudável com 100% de confiança](docs/imagens/classificacao-saudavel.jpg) | ![Classificação de um coral branqueado com 94,9% de confiança](docs/imagens/classificacao-branqueado.jpg) |
+
+### Mapa de calor (Grad-CAM)
+
+O Grad-CAM mostra quais regiões da imagem mais influenciaram a decisão. As áreas em vermelho e amarelo pesaram mais. No coral saudável, boa parte da atenção recaiu sobre os ramos do coral. No branqueado, a atenção ficou distribuída pela área clara do quadrado de monitoramento.
+
+| Coral saudável | Coral branqueado |
+|---|---|
+| ![Grad-CAM do coral saudável](docs/imagens/gradcam-saudavel.jpg) | ![Grad-CAM do coral branqueado](docs/imagens/gradcam-branqueado.jpg) |
+
+> O mapa também ajuda a identificar limitações. Em algumas imagens, o modelo dá peso às cordas e às molduras do quadrado de monitoramento, um sinal de **aprendizado por atalho** discutido no artigo.
+
+<sub>Fotografias: MCR LTER – Moorea Coral Reef Long Term Ecological Research (CC BY 4.0), via Coral Reef Dataset (Kaggle).</sub>
+
 ## Metodologia
 
 1. **Base de imagens:** 103 fotografias públicas do [Coral Reef Dataset (Kaggle)](https://www.kaggle.com/datasets/jxwleong/coral-reef-dataset), com origem no MCR LTER (Moorea, Polinésia Francesa) e no CoralNet (Okinawa, Japão), rotuladas pelos autores.
@@ -49,7 +71,8 @@ Python 3.11 · TensorFlow / Keras · scikit-learn · NumPy · pandas · Pillow �
 ```
 deteccao-branqueamento-corais/
 ├── docs/
-│   └── TCC_Bortoleto_Upton_2026.pdf   # artigo completo
+│   ├── TCC_Bortoleto_Upton_2026.pdf   # artigo completo
+│   └── imagens/                       # capturas da aplicação usadas neste README
 ├── notebooks/
 │   └── treinamento_cnn.ipynb          # treinamento da CNN (etapa preliminar)
 ├── dataset/
