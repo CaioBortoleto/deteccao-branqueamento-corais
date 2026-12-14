@@ -70,6 +70,10 @@ Python 3.11 · TensorFlow / Keras · scikit-learn · NumPy · pandas · Pillow �
 
 ```
 deteccao-branqueamento-corais/
+├── app.py                             # aplicação web (Streamlit + Grad-CAM)
+├── models/                            # coral_cnn_v2.keras (baixar da Release)
+├── results/
+│   └── experimento_v2/                # métricas do protocolo revisado e matriz de confusão
 ├── docs/
 │   ├── TCC_Bortoleto_Upton_2026.pdf   # artigo completo
 │   └── imagens/                       # capturas da aplicação usadas neste README
@@ -92,6 +96,23 @@ python -m venv .venv
 .venv\Scripts\activate        # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
 ```
+
+### Aplicação web
+
+1. Baixe o modelo treinado `coral_cnn_v2.keras` na página de [Releases](https://github.com/CaioBortoleto/deteccao-branqueamento-corais/releases/latest). Ele tem 134 MB e passa do limite de arquivos do GitHub, por isso não fica no repositório.
+2. Coloque o arquivo em uma pasta `models/` na raiz do projeto:
+   ```
+   models/coral_cnn_v2.keras
+   ```
+3. Inicie a aplicação:
+   ```bash
+   streamlit run app.py
+   ```
+   O navegador abre em `http://localhost:8501`. Use **Enviar arquivo** para classificar qualquer foto de coral e marque **Mostrar mapa de calor (Grad-CAM)** para ver as regiões que pesaram na decisão.
+
+As métricas da barra lateral vêm de `results/experimento_v2/`. A opção **Usar exemplo do dataset** lista as imagens das pastas locais `imagens_teste/` e `src/`, que não são distribuídas aqui por causa das licenças das fontes.
+
+### Treinamento
 
 Monte a pasta `dataset/` conforme as instruções em [`dataset/README.md`](dataset/README.md) e abra o notebook `notebooks/treinamento_cnn.ipynb`.
 

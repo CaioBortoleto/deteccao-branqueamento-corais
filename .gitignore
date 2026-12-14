@@ -13,6 +13,14 @@ models/
 *.png
 *.webp
 
+# Exceções: capturas do README e matriz de confusão exibida no app
+!docs/imagens/*.jpg
+!results/experimento_v2/*.png
+
+# Imagens locais usadas pelo app (não redistribuídas)
+imagens_teste/
+src/
+
 # Python / Jupyter
 __pycache__/
 *.pyc
